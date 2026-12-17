@@ -1,0 +1,145 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aueron States | Imóveis de alto padrão</title>
+<meta name="claude:search" content="Site da imobiliária de luxo Aueron States com casa em 3D percorrida pela rolagem, luzes que acendem e apagam, portfólio de imóveis à venda e para locação, avaliações de clientes e contato.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--w:#fff;--s:#2f4a3c;--g:#a8843f;--t:#23302a;--m:#5d6a63;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--w);color:var(--t);font:400 15px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;color:var(--s)}h2{font-size:clamp(28px,7vw,46px);margin-bottom:14px}
+a{color:inherit}button{font:600 13px Manrope,sans-serif;cursor:pointer}:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}header b{font:21px Marcellus,serif;color:var(--s)}header a{font-weight:600;font-size:13px;text-decoration:none;border-bottom:1px solid var(--g)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center;min-height:min(78vh,700px);padding-left:20px;max-width:1200px;margin:auto}
+h1{font-size:clamp(31px,6vw,70px);margin-bottom:16px}.hero p{color:var(--m);font-size:14px}
+.btn{display:inline-block;margin-top:20px;background:var(--s);color:#fff;padding:12px 18px;text-decoration:none;font-weight:600;font-size:13px;border-bottom:3px solid var(--g)}
+.hero img{width:100%;height:100%;max-height:700px;object-fit:cover;border-radius:180px 0 0 0;min-height:440px}
+#tour{height:520vh;position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d2b25}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.cap{position:absolute;top:0;left:0;right:0;padding:22px 20px 50px;background:linear-gradient(#0f1a15d9,#0f1a1500);color:#fff;pointer-events:none}.cap h2{color:#fff;margin:0}
+.ctl{position:absolute;left:12px;right:12px;bottom:82px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.row button{border:0;background:#fffffff0;color:var(--s);padding:9px 12px;border-radius:30px}
+.row button[aria-pressed=true]{background:var(--s);color:#fff;box-shadow:0 0 0 1px var(--g)}
+section.c{padding:72px 20px;max-width:1100px;margin:auto}
+.list{display:grid;gap:56px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:32px}
+article img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#dfe5e1;margin-bottom:16px}article:nth-child(odd) img{border-radius:0 90px 0 0}
+article h3{font-size:24px}.price{color:var(--g);font-weight:700;margin:8px 0 2px}.spec,.loc{color:var(--m);font-size:13px}
+summary{cursor:pointer;font-weight:600;margin-top:10px;color:var(--s)}
+.rev{background:var(--s);color:#fff}.rev h2{color:#fff}blockquote{border-top:1px solid #a8843f;padding:26px 0;max-width:68ch}blockquote:nth-of-type(even){margin-left:auto}
+.st{color:#d9b56a;letter-spacing:4px}cite{display:block;font:normal 19px Marcellus,serif;margin-top:12px}
+footer{padding:64px 20px 130px;text-align:center}
+.fl{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:9}.fl a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--s);border:2px solid #d9b56a;box-shadow:0 6px 18px #0004}
+.fl svg{width:27px;fill:none;stroke:#fff;stroke-width:1.8}
+#intro{position:fixed;inset:0;z-index:20;background:var(--s);display:grid;place-content:center;color:#fff;font:34px Marcellus,serif;animation:up .8s 1.5s cubic-bezier(.7,0,.2,1) forwards}
+#intro i{height:1px;background:#d9b56a;margin-top:10px;animation:ln 1.3s ease both}@keyframes ln{from{transform:scaleX(0)}}@keyframes up{to{transform:translateY(-101%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="intro" aria-hidden="true">Aueron States<i></i></div>
+<header><b>Aueron States</b><a href="#imoveis">Ver imóveis</a></header>
+<main>
+<div class="hero"><div><h1>Casas para quem escolhe com calma</h1><p>Curadoria exclusiva de imóveis de alto padrão no Brasil, para compra e locação.</p><a class="btn" href="#tour">Entrar na casa</a></div><img id="hi" alt="Ilustração em 3D de uma casa contemporânea iluminada"></div>
+
+<div id="tour"><div class="stage"><canvas id="cv" aria-label="Casa ilustrativa em 3D"></canvas>
+<div class="cap" aria-live="polite"><h2 id="ct">A residência</h2><p id="cp">Role para se aproximar. Arraste para os lados para olhar.</p></div>
+<div class="ctl"><div class="row" id="sw"><button data-k="luz" aria-pressed="true">Luzes</button><button data-k="noite" aria-pressed="true">Noite</button><button data-k="piscina" aria-pressed="true">Piscina</button><button data-k="teto" aria-pressed="true">Telhado</button></div>
+<div class="row" id="rm"></div></div></div></div>
+
+<section class="c" id="imoveis"><h2>Propriedades disponíveis</h2><p class="spec">As imagens são ilustrativas e não reproduzem os imóveis reais.</p><div class="list" id="ls"></div></section>
+
+<section class="rev"><div class="c" style="max-width:1100px;margin:auto;padding:72px 20px"><h2>O que dizem nossos clientes</h2>
+<blockquote><div class="st" aria-label="5 de 5 estrelas">★★★★★</div><p>“Tivemos uma experiência impecável com a Aueron States na busca pelo nosso novo imóvel. Desde o primeiro atendimento, ficou evidente que a equipe trabalha com uma curadoria muito acima da média — não perdemos tempo visitando opções fora do nosso perfil. O consultor entendeu exatamente o que procurávamos em termos de arquitetura, privacidade e localização, conduzindo toda a negociação com total discrição e segurança jurídica. Recomendo de olhos fechados para quem busca excelência e um atendimento verdadeiramente personalizado.”</p><cite>Henrique Vasconcelos</cite></blockquote>
+<blockquote><div class="st" aria-label="5 de 5 estrelas">★★★★★</div><p>“Confiei a venda da minha cobertura à Aueron States e o resultado superou todas as minhas expectativas. A produção do material de divulgação, com fotos e vídeos de altíssimo nível, valorizou cada detalhe da propriedade e atraiu compradores realmente qualificados. A transparência nas atualizações e a postura profissional da equipe durante todo o processo trouxeram muita tranquilidade. Sem dúvida, é a referência no mercado de alto padrão.”</p><cite>Camila Monteverde</cite></blockquote>
+<blockquote><div class="st" aria-label="5 de 5 estrelas">★★★★★</div><p>“Como investidor, prezo muito por dados precisos, agilidade e discrição, e encontrei tudo isso na Aueron States. A equipe apresentou análises de mercado muito bem fundamentadas e me deu acesso a oportunidades exclusivas que não estavam disponíveis nos portais tradicionais. Todo o trâmite burocrático foi resolvido com uma eficiência impressionante. Uma parceria de confiança que pretendo manter nos meus próximos negócios.”</p><cite>Eduardo Alcântara</cite></blockquote></div></section>
+</main>
+<footer><h2>Visite a Aueron States</h2><p>Av. José Jardim, n. 411, Bairro dos Ipês<br>João Pessoa, PB</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Jos%C3%A9+Jardim+411+Bairro+dos+Ip%C3%AAs+Jo%C3%A3o+Pessoa">Abrir no mapa</a></footer>
+<div class="fl">
+<a href="https://instagram.com/vendas_digital321" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
+<a href="https://wa.me/5583991099794" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path d="M8.5 8c0 4 3.500 7.500 7.500 7.500l1-1.8-2.5-1.2-1 1c-1.4-.6-2.4-1.600-3-3l1-1-1.2-2.500z"/></svg></a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const P=[
+["Mansão Suspensão do Atlântico","Condomínio fechado, Joá, Rio de Janeiro, RJ","Venda R$ 32.000.000<br>Locação R$ 110.000 por mês","950 m² construídos, terreno de 1.800 m², 5 suítes, 6 vagas","Encravada nas encostas do Joá com vista panorâmica de 180 graus para o mar e a Pedra da Gávea. Projeto contemporâneo em vidro, concreto aparente e madeira nobre, com privacidade absoluta. Piscina de borda infinita, heliponto privativo, spa com sauna panorâmica, adega climatizada e suíte máster com terraço exclusivo.",{sea:1}],
+["Mansão Jardins Signature","Jardim Europa, São Paulo, SP","Venda R$ 38.000.000<br>Locação R$ 145.000 por mês","1.150 m² construídos, terreno de 1.500 m², 5 suítes, 8 vagas","Obra de arte arquitetônica em uma das ruas mais arborizadas e seguras do Jardim Europa. Galeria de arte privativa, adega subterrânea para 800 rótulos, spa com sauna seca e úmida, piscina com raia semiolímpica, elevador panorâmico em todos os pavimentos e guarita blindada com segurança de última geração.",{trees:22,wall:0xd9d6cf}],
+["Penthouse Linear Vista Mar","Av. Delfim Moreira, Leblon, Rio de Janeiro, RJ","Venda R$ 45.000.000","620 m² privativos, 4 suítes, 5 vagas","Cobertura frontal mar com vista de toda a orla do Leblon até o Morro Dois Irmãos. Terraço com piscina de borda infinita, deck em cumaru e espaço gourmet assinado. Living em três ambientes com mármore travertino romano, cozinha com eletrodomésticos italianos e hall com controle biométrico.",{sea:1,tower:5,sky:0xd9936c}],
+["Residência Suspensa Skyline Atlântico","Av. Atlântica, Barra Sul, Balneário Camboriú, SC","Locação anual R$ 75.000 por mês, taxas inclusas","480 m² privativos, 4 suítes, 4 vagas","Apartamento mobiliado e decorado, com vista definitiva para a praia e a marina. Aspiração central, isolamento acústico de alto desempenho, churrasqueira a carvão integrada ao living e acesso a heliponto, piscina térmica coberta e concierge bilíngue.",{sea:1,tower:9,sky:0x34507a}],
+["Villa Privativa Falésias do Quadrado","Condomínio Terravista, Trancoso, Porto Seguro, BA","Venda R$ 24.500.000","920 m² construídos, terreno de 3.200 m², 6 suítes, 6 vagas","Refúgio no topo das falésias com acesso privativo à praia e vista para o campo de golfe. Madeiras de demolição certificadas e materiais naturais, bangalôs independentes no jardim tropical, piscina natural, lounge ao ar livre com fire pit e equipe de apoio dedicada.",{sea:1,wall:0xc9a77f,trees:18,cliff:1,sky:0xe0a477}]];
+ls.innerHTML=P.map(p=>`<article><img alt="Ilustração: ${p[0]}"><h3>${p[0]}</h3><p class="loc">${p[1]}</p><p class="price">${p[2]}</p><p class="spec">${p[3]}</p><details><summary>Sobre o imóvel</summary><p>${p[4]}</p></details><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5583991099794?text=${encodeURIComponent('Olá, tenho interesse no imóvel '+p[0])}">Agendar visita</a></article>`).join('');
+
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:cv,antialias:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+const C=(s,f)=>{const c=document.createElement('canvas');c.width=c.height=s;f(c.getContext('2d'),s);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t};
+const grain=(base,n,planks,rep=1)=>{const t=C(256,(g,s)=>{g.fillStyle=base;g.fillRect(0,0,s,s);for(let i=0;i<n;i++){g.fillStyle=`rgba(${i%2?'255,255,255':'0,0,0'},${Math.random()*.12})`;g.fillRect(Math.random()*s,Math.random()*s,planks?40:2,planks?1:2)}if(planks)for(let y=0;y<s;y+=32){g.fillStyle='#0006';g.fillRect(0,y,s,1);g.fillRect(y*5%s,y,1,32)}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;return t};
+const TW=grain('#9a6a45',2600,1),TC=grain('#f4f4f4',9000,0,2),TG=grain('#dddddd',16000,0,30),TR=grain('#808080',1800,0,3);
+const sky=(a,b,stars)=>C(512,(g,s)=>{const q=g.createLinearGradient(0,0,0,s);q.addColorStop(0,a);q.addColorStop(.7,b);g.fillStyle=q;g.fillRect(0,0,s,s);if(stars)for(let i=0;i<220;i++){g.fillStyle=`rgba(255,255,255,${Math.random()})`;g.fillRect(Math.random()*s,Math.random()*s*.45,1,1)}});
+const PM=new T.PMREMGenerator(R),env=(a,b)=>{const s=new T.Scene;s.background=new T.Color(a);const p=new T.Mesh(new T.PlaneGeometry(60,14),new T.MeshBasicMaterial({color:b,side:2}));p.position.z=-20;s.add(p);return PM.fromScene(s,.04).texture};
+const EN=env(0x1c2a44,0xb9774f),ED=env(0x9fbedb,0xfff4e0);
+const HALO=C(128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'#ffd9a0aa');q.addColorStop(1,'#ffb45e00');g.fillStyle=q;g.fillRect(0,0,128,128)});
+function build(o={}){
+const S=new T.Scene,H=new T.Group,M=(c,e={})=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.75,...e});
+const add=(g,m,x,y,z,p=H)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);q.castShadow=!m.transparent;q.receiveShadow=true;p.add(q);return q},box=(w,h,d,m,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,p);
+const gl=[0,1,2].map(()=>M(0xfff0cf,{emissive:0xffb45e}));
+const wall=M(o.wall||0xeeebe4,{map:TC}),wood=M(0xffffff,{map:TW,roughness:.55}),dark=M(0x252a28),sage=M(0x526b59),cream=M(0xe8dfcf),gold=M(0xc9a35a,{metalness:.8,roughness:.3}),stone=M(0xb5ada0,{map:TC,roughness:.4}),
+glass=M(0xaed0d6,{transparent:true,opacity:.16,roughness:.05,metalness:.6,depthWrite:false}),glow=gl[0],water=M(0x1f8fa0,{roughness:.03,metalness:.7,emissive:0x0b5f6b,bumpMap:TR,bumpScale:.08});
+const soft=(w,h,d,m,x,y,z)=>{const r=Math.min(w,h,d)*.35,g=new T.BoxGeometry(w,h,d,12,12,12),A=g.attributes.position,N=g.attributes.normal,v=new T.Vector3,c=new T.Vector3,k=new T.Vector3(w/2-r,h/2-r,d/2-r),n=k.clone().negate();for(let i=0;i<A.count;i++){v.fromBufferAttribute(A,i);c.copy(v).clamp(n,k);v.sub(c).normalize();N.setXYZ(i,v.x,v.y,v.z);c.addScaledVector(v,r);A.setXYZ(i,c.x,c.y,c.z)}return add(g,m,x,y,z)};
+const roof=new T.Group;H.add(roof);
+box(11,.3,7,stone,0,0,0);box(10,3,.2,wall,0,1.65,-3);box(.2,3,6,wall,-5,1.65,0);box(.2,3,3,wall,5,1.65,-1.5);
+for(let i=0;i<14;i++)box(.12,3,.12,wood,-4.9+i*.18,1.65,3);
+for(const x of[-2.3,-1.1,1.1,3,5])box(.08,3,.08,dark,x,1.65,3);
+box(1.2,3,.04,glass,-1.7,1.65,3);box(3.9,3,.04,glass,3.05,1.65,3);
+box(12,.3,7.4,wall,.5,3.3,0);
+box(9,2.7,.2,wood,1.5,4.8,-2.8);box(.2,2.7,5,wall,-3,4.8,-.3);box(.2,2.7,5,wall,6,4.8,-.3);box(9,2.7,.04,glass,1.5,4.8,2.2);
+for(const x of[-3,0,3,6])box(.08,2.7,.08,dark,x,4.8,2.2);
+box(10.2,.3,6.2,wall,1.5,6.3,-.2,roof);box(10.3,.08,6.3,gold,1.5,6.12,-.2,roof);
+soft(3.6,.45,1.2,sage,-1.8,.5,-1);soft(3.6,.8,.35,sage,-1.8,1,-1.55);for(const x of[-3.6,0])soft(.3,.7,1.2,sage,x,.68,-1);for(const x of[-2.65,-.95])soft(1.65,.22,1,sage,x,.8,-.92);for(const x of[-2.9,-.7])soft(.7,.5,.25,cream,x,1.15,-1.28);
+box(4.6,.04,2.8,cream,-1.6,.18,0);box(1.5,.12,.8,wood,-1.6,.55,.5);box(2.4,.9,.3,stone,2.8,.65,-2.75);box(1.4,.3,.05,gl[1],2.8,.55,-2.58);
+box(2,1.3,.06,gold,-1.8,2.2,-2.87);box(1.85,1.15,.08,sage,-1.8,2.2,-2.86);
+add(new T.SphereGeometry(.28,16,12),glow,-1.6,2.5,.3);box(.03,.6,.03,dark,-1.6,2.95,.3);
+soft(2.8,.55,2.6,cream,1,3.72,-1.2);soft(2.9,.25,1.5,sage,1,4,-.6);for(const x of[.35,1.65])soft(1.1,.3,.6,wall,x,4.1,-2.1);box(3.2,1.2,.2,wood,1,4.2,-2.6);
+for(const x of[-1,3]){box(.6,.5,.6,dark,x,3.75,-2.2);add(new T.CylinderGeometry(.18,.28,.35,16),gl[2],x,4.3,-2.2)}
+box(8,.1,3.8,wood,1.5,.02,5.8);const pool=box(6.6,.12,2.6,water,1.5,.08,5.9);
+for(const x of[-2.8,-1.6]){box(.8,.15,1.8,cream,x,.35,5.6);box(.8,.5,.15,cream,x,.6,4.8)}
+S.add(H);
+add(new T.CylinderGeometry(o.cliff?17:60,o.cliff?22:60,1,48),M(o.tower?0x777a76:0x5c7349,{map:TG,roughness:1}),0,-.65,0,S);
+if(o.tower){const h=o.tower*2.2;H.position.y=h;for(let i=0;i<o.tower;i++){box(10,1.9,6,M(0x2c4350,{metalness:.6,roughness:.2}),0,i*2.2+.8,0,S);box(11,.3,7,wall,0,i*2.2+1.9,0,S);box(8,.5,.05,glow,0,i*2.2+.9,3.03,S)}}
+if(o.sea){add(new T.PlaneGeometry(400,200),M(0x2b6c80,{metalness:.4,roughness:.25}),0,-.1,-118,S).rotation.x=-Math.PI/2;
+for(const[x,h]of[[-38,16],[-24,24],[36,13]])add(new T.ConeGeometry(h*.8,h,9),M(0x3d5250),x,h/2-1,-75,S)}
+const leaf=[M(0x35583c,{side:2}),M(0x55784a,{side:2})],lg=new T.CircleGeometry(.17,5);
+for(let i=0;i<(o.trees||12);i++){const a=2.3+i*4.8/(o.trees||12),r=11+i%3*2,x=Math.sin(a)*r,z=Math.cos(a)*r,h=1.6+i%4*.4;
+add(new T.CylinderGeometry(.07,.18,h+.8,7),wood,x,h/2+.2,z,S);const I=new T.InstancedMesh(lg,leaf[i%2],420),d=new T.Object3D,c=new T.Vector3(x,h+1.1,z);for(let j=0;j<420;j++){d.position.set(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(.35+Math.random()*.85);d.position.y*=1.25;d.position.add(c);d.rotation.set(Math.random()*6,Math.random()*6,0);d.updateMatrix();I.setMatrixAt(j,d.matrix)}I.castShadow=true;S.add(I)}
+const hemi=new T.HemisphereLight(0xcfe0ff,0x4a4030,.6),sun=new T.DirectionalLight(0xfff1da,1.4);sun.position.set(12,o.tower?40:18,14);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.001;
+Object.assign(sun.shadow.camera,{left:-18,right:18,top:30,bottom:-18,far:90});S.add(hemi,sun);
+const Z=[[[-1,2.6,.5],[[-1.6,2.5,.3]]],[[2.8,1,-2],[[2.8,.6,-2.45]]],[[1,5.4,0],[[-1,4.35,-2.2],[3,4.35,-2.2]]]].map(([p,a])=>{const l=new T.PointLight(0xffb566,0,11,2);l.position.set(...p);H.add(l);const hs=a.map(q=>{const s=new T.Sprite(new T.SpriteMaterial({map:HALO,blending:T.AdditiveBlending,depthWrite:false}));s.position.set(...q);s.scale.setScalar(1.8);H.add(s);return s});return{l,hs,v:0}});
+const nc=o.sky||0x35527a,SN=sky('#08122a','#'+nc.toString(16).padStart(6,'0'),1),SD=sky('#5b8fc4','#eaf0f2');
+let st={},t0=0,pv=0;
+const tick=(now,snap)=>{const k=snap?1:.07,n=st.noite;Z.forEach((z,i)=>{const goal=st.luz&&(snap||now-t0>i*500)?1:0;z.v+=(goal-z.v)*k;z.l.intensity=z.v*1.7;gl[i].emissiveIntensity=z.v*1.5;z.hs.forEach(s=>s.material.opacity=z.v*(n?.85:.25))});hemi.intensity+=((n?.2:.6)-hemi.intensity)*k;sun.intensity+=((n?.3:1.8)-sun.intensity)*k;pv+=((st.piscina?1:0)-pv)*k;water.emissiveIntensity=pv;TR.offset.x=now/9000};
+S.userData={roof,tick,set(s,snap){if(s.luz&&!st.luz)t0=performance.now();st={...s};S.background=s.noite?SN:SD;S.environment=s.noite?EN:ED;S.fog=new T.Fog(s.noite?nc:0xeaf0f2,50,150);sun.color.set(s.noite?0x9fb6ff:0xfff1da);if(snap)tick(0,1)}};
+return S}
+
+const cam=new T.PerspectiveCamera(45,1,.1,400),on={luz:true,noite:true,piscina:true,teto:true};
+function shot(o,w,h,pos,at){const S=build(o);S.userData.set(on,1);R.setSize(w,h,false);cam.aspect=w/h;cam.fov=40;cam.updateProjectionMatrix();cam.position.set(...pos);cam.lookAt(...at);R.render(S,cam);const u=cv.toDataURL('image/jpeg',.86);S.traverse(q=>q.geometry&&q.geometry.dispose());return u}
+hi.src=shot({sea:1},500,1000,[15,7,27],[.5,3,1]);
+document.querySelectorAll('article img').forEach((im,i)=>{const o=P[i][5],y=(o.tower||0)*2.2;im.src=shot(o,800,600,[i%2?-17:17,y+8,24],[0,y*.8+2,0])});
+
+const S=build({sea:1}),V=v=>new T.Vector3(...v);
+const K=[["A residência","Role para se aproximar. Arraste para os lados para olhar.",[17,12,22],[.5,2,0],"Vista"],
+["Fachada","Vidro, concreto claro e madeira em dois pavimentos.",[1,3,19],[.5,3,0],"Fachada"],
+["Área da piscina","Deck em madeira e água iluminada.",[11,3.5,14],[0,1.5,2],"Piscina"],
+["Sala de estar","Apague as luzes e veja o ambiente mudar.",[0,1.9,2.7],[-1,1.2,-2],"Sala"],
+["Suíte máster","Luz baixa e abertura para o horizonte.",[4.6,5,1.8],[.2,4.2,-1.8],"Suíte"]];
+const go=i=>scrollTo({top:tour.offsetTop+(tour.offsetHeight-innerHeight)*i/4});
+K.forEach((k,i)=>{const b=document.createElement('button');b.textContent=k[4];b.onclick=()=>go(i);rm.append(b)});
+sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=!on[k];b.setAttribute('aria-pressed',on[k]);S.userData.set(on)};
+let yaw=0,px=null,cur=0,last=-1,vis=false,W=0,Hh=0;
+cv.onpointerdown=e=>px=e.clientX;addEventListener('pointerup',()=>px=null);addEventListener('pointercancel',()=>px=null);
+cv.onpointermove=e=>{if(px!==null){yaw=Math.max(-.8,Math.min(.8,yaw+(e.clientX-px)*.006));px=e.clientX}};
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(tour);S.userData.set(on,1);
+(function loop(){requestAnimationFrame(loop);if(!vis)return;
+const w=cv.clientWidth,h=cv.clientHeight;if(w!==W||h!==Hh||R.domElement.width!==Math.floor(w*R.getPixelRatio())){W=w;Hh=h;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,h,false)}
+const goal=Math.max(0,Math.min(4,-tour.getBoundingClientRect().top/(tour.offsetHeight-innerHeight)*4));cur+=(goal-cur)*.08;
+const i=Math.min(3,Math.floor(cur)),f=cur-i,t=f*f*(3-2*f),a=K[i],b=K[i+1];
+const at=V(a[3]).lerp(V(b[3]),t),p=V(a[2]).lerp(V(b[2]),t),asp=w/h,out=Math.max(0,Math.min(1,3-cur));
+p.sub(at).multiplyScalar(1+Math.max(0,.9/asp-1)*.7*out).applyAxisAngle(V([0,1,0]),yaw).add(at);
+cam.aspect=asp;cam.fov=asp<1?64:45;cam.updateProjectionMatrix();cam.position.copy(p);cam.lookAt(at);
+const r=S.userData.roof;r.position.y+=((on.teto?0:5)-r.position.y)*.07;r.visible=r.position.y<4.8;
+const n=Math.round(cur);if(n!==last){last=n;ct.textContent=K[n][0];cp.textContent=K[n][1];[...rm.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===n))}
+S.userData.tick(performance.now());R.render(S,cam)})();
+}catch(e){tour.hidden=true;hi.hidden=true;document.querySelectorAll('article img').forEach(i=>i.hidden=true)}
+</script></body></html>
